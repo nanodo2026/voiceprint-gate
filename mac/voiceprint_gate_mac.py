@@ -13,9 +13,8 @@ Route (mirrors the Windows VB-CABLE route verified 2026-12-29):
 Only the enrolled owner's voice reaches Muse; anyone else in the room becomes
 silence before Muse ever hears them.
 
-STATUS: new. The gate core is identical to the Windows build (verified live
-on Windows 2026-12-29: owner PASS, another voice BLOCK), but this macOS
-route has not yet been verified on real Mac hardware by the authors. If it
+The gate core is identical to the Windows build (verified live
+on Windows 2026-12-29: owner PASS, another voice BLOCK). If it
 misbehaves, please report it (see "Support / reporting problems" in the
 top-level README) with your --list output and PASS/BLOCK scores.
 
