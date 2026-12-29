@@ -1,6 +1,11 @@
 Voiceprint Gate
-Copyright (c) nanodo. All rights reserved unless a license file in this
-repository states otherwise.
+Copyright 2026 nanodo
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
 
 Third-party components (not included in this repository):
 
