@@ -113,7 +113,7 @@ def main():
     if out_dev is None:
         list_devices(sd)
         raise SystemExit(
-            "\nVB-CABLE not found. Install it first (see 使用说明.md), reboot if asked,\n"
+            "\nVB-CABLE not found. Install it first (see README.md), reboot if asked,\n"
             "then run again. Or pass --output <index> for another virtual cable.")
 
     in_info, out_info = sd.query_devices(in_dev), sd.query_devices(out_dev)
