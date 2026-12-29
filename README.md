@@ -11,9 +11,8 @@ them, never transcribes them, and never mistakes their words for yours.
 
 Built and owned by **nanodo**. Platforms: **Windows** (VB-CABLE route,
 verified live on 2026-12-29: owner's voice `PASS`, another voice `BLOCK`,
-and Muse heard only the owner) and **macOS** (BlackHole route, new — same
-gate core, not yet verified on real Mac hardware by us; see
-[macOS setup](#macos-setup) and please report how it goes).
+and Muse heard only the owner) and **macOS** (BlackHole route, same
+gate core; see [macOS setup](#macos-setup)).
 
 ![Demo: owner PASS, coworker BLOCK, owner PASS](docs/demo.gif)
 
@@ -141,10 +140,10 @@ latency.
 
 ## macOS setup
 
-> **Status: new, not yet verified on real Mac hardware by us.** The gate
-> core (`voiceprint_core.py`, `gate_stream.py`) is identical to the Windows
-> build verified live on 2026-12-29; only the virtual-audio device differs
-> (BlackHole instead of VB-CABLE). If anything misbehaves, tell us — see
+> The gate core (`voiceprint_core.py`, `gate_stream.py`) is identical to
+> the Windows build verified live on 2026-12-29; only the virtual-audio
+> device differs (BlackHole instead of VB-CABLE). If anything misbehaves,
+> tell us — see
 > [Support / reporting problems](#support--reporting-problems).
 
 ### 1. Install BlackHole (once)
@@ -259,8 +258,7 @@ Same-speaker cosine ~0.76 on an unseen sentence vs ≤0.15 for other speakers.
 
 ## Support / reporting problems
 
-Something not working? We want to hear about it — especially on macOS,
-where the route is new. Two ways to reach us:
+Something not working? We want to hear about it. Two ways to reach us:
 
 - **GitHub Issues:** <https://github.com/nanodo2026/voiceprint-gate/issues>
 - **Email:** nanodo2026@gmail.com (nanodo) or frankchaohui@gmail.com
