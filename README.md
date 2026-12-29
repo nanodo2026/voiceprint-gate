@@ -9,8 +9,11 @@ microphone. Point Muse (or Chrome, or any voice app) at that virtual mic,
 and colleagues talking next to you never reach the AI — so it never answers
 them, never transcribes them, and never mistakes their words for yours.
 
-Built and owned by **nanodo**. Verified live on Windows on 2026-12-29:
-owner's voice `PASS`, another voice `BLOCK`, and Muse heard only the owner.
+Built and owned by **nanodo**. Platforms: **Windows** (VB-CABLE route,
+verified live on 2026-12-29: owner's voice `PASS`, another voice `BLOCK`,
+and Muse heard only the owner) and **macOS** (BlackHole route, new — same
+gate core, not yet verified on real Mac hardware by us; see
+[macOS setup](#macos-setup) and please report how it goes).
 
 ![Demo: owner PASS, coworker BLOCK, owner PASS](docs/demo.gif)
 
@@ -23,14 +26,15 @@ to your Muse:
 > github.com/nanodo2026/voiceprint-gate**
 
 Your Muse reads [`AGENTS.md`](AGENTS.md) in this repo and deploys it step
-by step. You only approve the driver install, reboot once, speak ~50
+by step. You only approve the driver install, reboot/log in once, speak ~50
 seconds to enroll your voice, and pick the microphone in Chrome.
 
 
 ## How it works
 
 ```
-real mic ─► voiceprint gate ─► VB-CABLE "CABLE Input" (playback device)
+real mic ─► voiceprint gate ─► virtual device (VB-CABLE "CABLE Input" on
+              │                        Windows, "BlackHole 2ch" on macOS)
               │                        │
               │ ~1 s lookahead         ▼
               │ score every 0.25 s   "CABLE Output" appears as a microphone
@@ -135,6 +139,79 @@ latency.
 > microphone side** (apps *record* from it). It reads backwards. Gate output
 > = CABLE Input; Muse/Chrome mic = CABLE Output.
 
+## macOS setup
+
+> **Status: new, not yet verified on real Mac hardware by us.** The gate
+> core (`voiceprint_core.py`, `gate_stream.py`) is identical to the Windows
+> build verified live on 2026-12-29; only the virtual-audio device differs
+> (BlackHole instead of VB-CABLE). If anything misbehaves, tell us — see
+> [Support / reporting problems](#support--reporting-problems).
+
+### 1. Install BlackHole (once)
+
+BlackHole is a free virtual audio driver by Existential Audio. Either:
+
+```
+brew install blackhole-2ch
+```
+
+or download the installer from <https://existential.audio/blackhole/>.
+Then **log out and back in** (or reboot) so the device appears. Verify in
+**Audio MIDI Setup**: **BlackHole 2ch** is listed. Set its sample rate to
+48000 Hz there (the gate's default `--samplerate`).
+
+### 2. Get the model (once)
+
+Download `voxceleb_resnet34_LM.onnx` (~26 MB) and place it in
+`mac/models/` — see [`mac/models/README.md`](mac/models/README.md)
+for the source and license (CC-BY-4.0, attribution in `NOTICE`).
+
+### 3. Install Python packages (once)
+
+Python 3.11+ (python.org or Homebrew), then in the `mac/` folder:
+
+```
+python3 -m pip install -r requirements.txt
+```
+
+### 4. Enroll your voice (once, ~50 seconds)
+
+```
+python3 voiceprint_gate_mac.py --list        # find your real mic index
+python3 enroll_owner.py --input <your real mic index>
+```
+
+First run, macOS asks for microphone permission for your terminal app
+(System Settings → Privacy & Security → Microphone) — grant it, or the
+recording is silence. Speak normally at your usual distance from the mic
+you will actually use. This writes `enroll.npz` next to the script.
+
+### 5. Run the gate (every session, keep the window open)
+
+```
+python3 voiceprint_gate_mac.py --list                  # find device indices
+python3 voiceprint_gate_mac.py --input 1 --output 3    # indices from YOUR list
+```
+
+`--input` = your real mic, `--output` = **BlackHole 2ch**. Always pass both
+explicitly. The app refuses to run if `--input` is BlackHole itself.
+
+The window shows live decisions: `PASS owner` = your voice goes through,
+`BLOCK` = silenced, with the similarity score. Stop with Ctrl+C. Closing
+the window stops the virtual mic feed.
+
+### 6. Select the virtual mic in Muse / Chrome
+
+Chrome: Settings → Privacy and security → Site settings → Microphone →
+choose **BlackHole 2ch**. Then talk to Muse as usual; expect ~1 s extra
+latency.
+
+> **The naming trap, macOS edition:** BlackHole uses **one name for both
+> sides**. The gate writes to **BlackHole 2ch as an output device**;
+> Muse/Chrome records from **BlackHole 2ch as an input device**. Never
+> pick BlackHole as the gate's `--input` — the gate would listen to its own
+> silent output (constant `BLOCK`, score −1.000 — that is the tell).
+
 ## Test it
 
 1. Speak yourself: window shows `PASS`, Muse hears you (~1 s late).
@@ -173,9 +250,37 @@ Same-speaker cosine ~0.76 on an unseen sentence vs ≤0.15 for other speakers.
 - `windows/voiceprint_core.py` — fbank, embedder, enroll/gate/score CLI
 - `windows/gate_stream.py` — streaming gate logic (lookahead ring buffer)
 - `windows/apo-skeleton/` — future driver-level version (unsigned skeleton)
+- `mac/voiceprint_gate_mac.py` — live gate app for macOS (BlackHole route)
+- `mac/enroll_owner.py` — record ~50 s, build your `enroll.npz`
+- `mac/voiceprint_core.py`, `mac/gate_stream.py` — same core as Windows
 - `voiceprint_gate.py` — same core for Linux/offline file gating
   (`enroll` / `gate` / `score` subcommands)
 
+
+## Support / reporting problems
+
+Something not working? We want to hear about it — especially on macOS,
+where the route is new. Two ways to reach us:
+
+- **GitHub Issues:** <https://github.com/nanodo2026/voiceprint-gate/issues>
+- **Email:** nanodo2026@gmail.com (nanodo) or frankchaohui@gmail.com
+  (Frank Zhou) — also the address for cooperation / licensing / integration.
+
+To debug fast, include:
+
+1. OS and version (e.g. Windows 11 23H2, macOS 15.2) and how you installed
+   (one-sentence via Muse, or manual).
+2. The full `--list` output (`py voiceprint_gate_win.py --list` on Windows,
+   `python3 voiceprint_gate_mac.py --list` on macOS) and the exact command
+   you ran.
+3. What the gate window showed: `PASS`/`BLOCK` lines with scores while you
+   spoke, and while another voice spoke. (Constant `BLOCK`, score −1.000
+   while you speak = wrong mic selected — see the naming trap above.)
+4. Which mic/headset, and which app you pointed at the virtual mic.
+
+**Never send voice recordings or your `enroll.npz`** — that file is your
+voiceprint. Scores and device lists are enough; we will never ask for the
+enrollment file or a password.
 
 ## Ownership & license
 
@@ -190,11 +295,13 @@ if you want your Muse to see as well as hear only you, talk to us below.
 The speaker-embedding model is **not** part of this repository: it is
 WeSpeaker ResNet34-LM by the WeSpeaker project, licensed CC-BY-4.0 — see
 `NOTICE` and `windows/models/README.md`. VB-CABLE is a third-party product
-of VB-Audio; download it from the vendor.
+of VB-Audio and BlackHole is a third-party product of Existential Audio;
+download each from its vendor.
 
 ## Contact
 
-For cooperation, licensing, or integration inquiries:
+For cooperation, licensing, or integration inquiries (support:
+see [Support / reporting problems](#support--reporting-problems) above):
 
 - nanodo: nanodo2026@gmail.com
 - Frank Zhou: frankchaohui@gmail.com
