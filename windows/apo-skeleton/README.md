@@ -3,7 +3,7 @@
 Goal: hang the voiceprint gate on the real microphone as a Windows
 Audio Processing Object (APO), so every app automatically gets gated
 audio with no virtual cable and no mic switching. This is what the owner
-described as "在驱动级做一个过滤器".
+described as "a filter at the driver level".
 
 ## Honest status
 
