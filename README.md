@@ -187,8 +187,13 @@ Muse 只听到了主人。全部本地运行，不上传声音；声纹档只是
 
 ## Ownership & license
 
-Copyright © nanodo. All rights reserved unless a license file in this
-repository states otherwise.
+Copyright 2026 nanodo. Open source under the
+[Apache License 2.0](LICENSE) — use it, modify it, ship it; keep the
+copyright and license notices.
+
+Voiceprint Gate is from **nanodo**, makers of **MNV (Muse Nanodo Video)** —
+nanodo hardware that gives your Muse eyes. This gate is free and open;
+if you want your Muse to see as well as hear only you, talk to us below.
 
 The speaker-embedding model is **not** part of this repository: it is
 WeSpeaker ResNet34-LM by the WeSpeaker project, licensed CC-BY-4.0 — see
