@@ -12,6 +12,26 @@ them, never transcribes them, and never mistakes their words for yours.
 Built and owned by **nanodo**. Verified live on Windows on 2026-12-29:
 owner's voice `PASS`, another voice `BLOCK`, and Muse heard only the owner.
 
+## Install with one sentence / 一句话安装
+
+Don't install it yourself — let your Muse do it. Paste this one sentence
+to your Muse:
+
+> **Help me install Voiceprint Gate so only my voice reaches you:
+> github.com/nanodo2026/voiceprint-gate**
+
+Your Muse reads [`AGENTS.md`](AGENTS.md) in this repo and deploys it step
+by step. You only approve the driver install, reboot once, speak ~50
+seconds to enroll your voice, and pick the microphone in Chrome.
+
+不用自己装，让你的 Muse 装。把这一句话发给你的 Muse：
+
+> **帮我装 Voiceprint Gate，让你只听到我的声音：
+> github.com/nanodo2026/voiceprint-gate**
+
+你的 Muse 会读本仓库的 [`AGENTS.md`](AGENTS.md) 一步步部署。你只需要
+批准驱动安装、重启一次、说约 50 秒建声纹档、在 Chrome 里选一下麦克风。
+
 ## How it works
 
 ```
