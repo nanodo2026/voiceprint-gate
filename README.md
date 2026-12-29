@@ -12,6 +12,8 @@ them, never transcribes them, and never mistakes their words for yours.
 Built and owned by **nanodo**. Verified live on Windows on 2026-12-29:
 owner's voice `PASS`, another voice `BLOCK`, and Muse heard only the owner.
 
+![Demo: owner PASS, coworker BLOCK, owner PASS](docs/demo.gif)
+
 ## Install with one sentence / 一句话安装
 
 Don't install it yourself — let your Muse do it. Paste this one sentence
@@ -58,6 +60,32 @@ real mic ─► voiceprint gate ─► VB-CABLE "CABLE Input" (playback device)
 - **Privacy:** everything runs locally. No audio leaves your machine. The
   enrollment file holds only an averaged 256-number embedding, not a
   recording. It is still your voiceprint — keep it private, never commit it.
+
+## Security
+
+Only the owner's voice can command the AI. A coworker talking next to you,
+a TV, or a recording of someone else playing in the room cannot inject
+instructions into your Muse — those voices never reach it, so they are
+never transcribed and never mistaken for your commands.
+
+- **100% local:** the gate runs on your own PC. Your voice is never
+  uploaded, and there is no account and no cloud service in the path.
+- **Enrollment stays home:** your voiceprint is 256 numbers in a file on
+  your own disk, not a recording. It is still biometric data — keep it
+  private and never commit it (the repo's `.gitignore` already blocks it).
+- **Honest limits:** this is a gate, not authentication. A recording of
+  *your own* voice would pass, simultaneous speech cannot be separated,
+  and the ~1 s lookahead delay is the price of judging a turn before its
+  first syllable is emitted. For "only I can talk to my AI in a shared
+  room", that is the right trade; for proving identity, use real auth.
+
+安全：只有主人的声音能指挥 AI。旁边的同事、电视、屋里播放的别人的
+录音，都没法把指令塞进你的 Muse——那些声音根本到不了它那里，
+不会被转写，也不会被当成你的命令。全部本地运行，声音从不上传；
+声纹档只是你自己硬盘上的 256 个数字，不是录音，但仍属生物特征，
+不要外传、不要提交到 git。说清限制：这是门，不是身份认证——
+播放你自己的录音能通过；两人同时说话分不开；约 1 秒延迟是
+“先判断、再放行”的代价。
 
 ## Windows setup
 
