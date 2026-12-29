@@ -25,9 +25,8 @@ frankchaohui@gmail.com. Repository: https://github.com/nanodo2026/voiceprint-gat
   is uploaded. The enrollment file (`enroll.npz`) is the user's voiceprint —
   never upload, commit, or send it anywhere.
 - **Platforms: Windows and macOS.** Windows uses the VB-CABLE route
-  (verified live 2026-12-29); macOS uses the BlackHole route (new, same
-  gate core, not yet verified on real Mac hardware by the authors — say so
-  honestly and verify PASS/BLOCK together in Step 8). If the user is on
+  (verified live 2026-12-29); macOS uses the BlackHole route (same gate
+  core; verify PASS/BLOCK together in Step 8). If the user is on
   Linux/phone, say so honestly: no system-wide virtual mic route there
   yet; do not improvise a fake install.
 
@@ -193,8 +192,8 @@ open while talking to Muse.
 Chrome: Settings → Privacy and security → Site settings → Microphone →
 choose **BlackHole 2ch**. The user clicks this themselves.
 
-Then continue at Step 8 (verify together). Remember the macOS route is
-new: if PASS/BLOCK does not behave, do not claim success — collect the
+Then continue at Step 8 (verify together). If PASS/BLOCK does not
+behave, do not claim success — collect the
 `--list` output, macOS version, and scores, and help the user report it
 (GitHub Issues or nanodo2026@gmail.com; never send recordings or
 `enroll.npz`).
