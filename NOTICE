@@ -1,0 +1,18 @@
+Voiceprint Gate
+Copyright (c) nanodo. All rights reserved unless a license file in this
+repository states otherwise.
+
+Third-party components (not included in this repository):
+
+1. Speaker embedding model: WeSpeaker ResNet34-LM (large-margin fine-tuned,
+   trained on VoxCeleb), file voxceleb_resnet34_LM.onnx, by the WeSpeaker
+   project (https://github.com/wenet-e2e/wespeaker), distributed via
+   https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM
+   Licensed under Creative Commons Attribution 4.0 International
+   (CC-BY-4.0), following the VoxCeleb dataset license:
+   https://creativecommons.org/licenses/by/4.0/
+   Used unmodified. Download it from the source above; see
+   windows/models/README.md.
+
+2. VB-CABLE virtual audio cable by VB-Audio (https://vb-audio.com/Cable/).
+   Download from the vendor under its own terms.
