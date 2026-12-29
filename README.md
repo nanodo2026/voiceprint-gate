@@ -14,7 +14,7 @@ owner's voice `PASS`, another voice `BLOCK`, and Muse heard only the owner.
 
 ![Demo: owner PASS, coworker BLOCK, owner PASS](docs/demo.gif)
 
-## Install with one sentence / 一句话安装
+## Install with one sentence
 
 Don't install it yourself — let your Muse do it. Paste this one sentence
 to your Muse:
@@ -26,13 +26,6 @@ Your Muse reads [`AGENTS.md`](AGENTS.md) in this repo and deploys it step
 by step. You only approve the driver install, reboot once, speak ~50
 seconds to enroll your voice, and pick the microphone in Chrome.
 
-不用自己装，让你的 Muse 装。把这一句话发给你的 Muse：
-
-> **帮我装 Voiceprint Gate，让你只听到我的声音：
-> github.com/nanodo2026/voiceprint-gate**
-
-你的 Muse 会读本仓库的 [`AGENTS.md`](AGENTS.md) 一步步部署。你只需要
-批准驱动安装、重启一次、说约 50 秒建声纹档、在 Chrome 里选一下麦克风。
 
 ## How it works
 
@@ -79,13 +72,6 @@ never transcribed and never mistaken for your commands.
   first syllable is emitted. For "only I can talk to my AI in a shared
   room", that is the right trade; for proving identity, use real auth.
 
-安全：只有主人的声音能指挥 AI。旁边的同事、电视、屋里播放的别人的
-录音，都没法把指令塞进你的 Muse——那些声音根本到不了它那里，
-不会被转写，也不会被当成你的命令。全部本地运行，声音从不上传；
-声纹档只是你自己硬盘上的 256 个数字，不是录音，但仍属生物特征，
-不要外传、不要提交到 git。说清限制：这是门，不是身份认证——
-播放你自己的录音能通过；两人同时说话分不开；约 1 秒延迟是
-“先判断、再放行”的代价。
 
 ## Windows setup
 
@@ -165,7 +151,7 @@ Same-speaker cosine ~0.76 on an unseen sentence vs ≤0.15 for other speakers.
 - **Simultaneous speech** cannot be separated by a gate: a mixed window
   scores in between and is either passed (leaking the other voice) or
   silenced (losing you). Source separation is a different, heavier model.
-- **Short utterances** (<~0.8 s, "嗯", "yes") score unreliably; the lookahead
+- **Short utterances** (<~0.8 s, "mm", "yes") score unreliably; the lookahead
   plus turn-level hold mitigates this.
 - **Similar voices** (same gender, similar timbre, family) raise false
   accepts. Raise `--threshold` (e.g. 0.45) if others leak; lower it (0.28)
@@ -190,28 +176,6 @@ Same-speaker cosine ~0.76 on an unseen sentence vs ≤0.15 for other speakers.
 - `voiceprint_gate.py` — same core for Linux/offline file gating
   (`enroll` / `gate` / `score` subcommands)
 
-## 中文说明
-
-办公室里别人说话，AI 听不见；只有主人的声音能过去。
-
-原理：真麦克风 → 声纹门（判断是谁在说话，延迟约 1 秒）→ 虚拟线缆
-VB-CABLE → Muse / Chrome 把虚拟线缆当麦克风。
-
-步骤：① 装 VB-CABLE 并重启电脑；② 下载模型放到 `windows/models/`
-（见该目录 README）；③ `py -m pip install -r requirements.txt`；
-④ `py enroll_owner.py --input <真麦克风编号>` 录约 50 秒建档；
-⑤ `py voiceprint_gate_win.py --list` 看设备编号，再
-`py voiceprint_gate_win.py --input <真麦克风> --output <CABLE Input>`
-运行，窗口保持开着；⑥ Chrome 设置 → 隐私和安全 → 网站设置 → 麦克风，
-选 **CABLE Output**。
-
-注意名字是反的：**CABLE Input 是播放端**（声纹门往里灌声音），
-**CABLE Output 是麦克风端**（Muse 从这里听）。选错会出现一直
-`BLOCK`、分数 −1.000。
-
-2026-12-29 在 Windows 上实测通过：主人说话 `PASS`，别人说话 `BLOCK`，
-Muse 只听到了主人。全部本地运行，不上传声音；声纹档只是 256 个数字，
-但仍属个人生物特征，不要提交到 git。
 
 ## Ownership & license
 
@@ -228,7 +192,7 @@ WeSpeaker ResNet34-LM by the WeSpeaker project, licensed CC-BY-4.0 — see
 `NOTICE` and `windows/models/README.md`. VB-CABLE is a third-party product
 of VB-Audio; download it from the vendor.
 
-## Contact / 合作联系
+## Contact
 
 For cooperation, licensing, or integration inquiries:
 
