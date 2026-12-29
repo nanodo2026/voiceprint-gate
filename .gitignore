@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+# Personal voiceprint + recordings: NEVER commit
+enroll.npz
+enroll_*.npz
+*.wav
+# Model binary (CC-BY-4.0, download from source; see windows/models/README.md)
+*.onnx
+*.npz.json
