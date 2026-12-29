@@ -14,26 +14,32 @@ frankchaohui@gmail.com. Repository: https://github.com/nanodo2026/voiceprint-gat
 
 ## Ground rules
 
-- **Never handle passwords.** If Windows asks for an admin password or a
-  sign-in, stop and let the user type it. Never ask them to tell you a
+- **Never handle passwords.** If Windows/macOS asks for an admin password
+  or a sign-in, stop and let the user type it. Never ask them to tell you a
   password, code, or credential.
 - **Verify every step.** Never say "done" for a step you have not
   checked (command output, device list, PASS/BLOCK on screen).
 - **One step at a time.** Tell the user what is happening now, in plain
   language. If they need to click something, name the exact button.
-- **Local only.** The gate runs entirely on the user's PC. No audio is
-  uploaded. The enrollment file (`enroll.npz`) is the user's voiceprint —
+- **Local only.** The gate runs entirely on the user's computer. No audio
+  is uploaded. The enrollment file (`enroll.npz`) is the user's voiceprint —
   never upload, commit, or send it anywhere.
-- **Windows only** for the live gate (VB-CABLE route). If the user is on
-  macOS/Linux/phone, say so honestly: no system-wide virtual mic route
-  there yet; do not improvise a fake install.
+- **Platforms: Windows and macOS.** Windows uses the VB-CABLE route
+  (verified live 2026-12-29); macOS uses the BlackHole route (new, same
+  gate core, not yet verified on real Mac hardware by the authors — say so
+  honestly and verify PASS/BLOCK together in Step 8). If the user is on
+  Linux/phone, say so honestly: no system-wide virtual mic route there
+  yet; do not improvise a fake install.
 
 ## Step 0 — Get the code
 
 Clone or download this repository to a folder the user can find again
 (e.g. `Documents\voiceprint-gate`). Read `README.md` in full before
-installing anything. Confirm Python 3.11+ is present (`py --version`);
-if not, guide the user to python.org, ticking "Add to PATH".
+installing anything. **Detect the OS first** and follow that branch:
+Windows → `windows/` folder, `py` commands; macOS → `mac/` folder,
+`python3` commands. Confirm Python 3.11+ is present (`py --version` /
+`python3 --version`); if not, guide the user to python.org (on Windows,
+tick "Add to PATH").
 
 ## Step 1 — VB-CABLE (virtual cable, once)
 
@@ -119,6 +125,81 @@ Chrome: Settings → Privacy and security → Site settings → Microphone →
 choose **CABLE Output**. (Output, not Input — the naming trap again.)
 The user clicks this themselves; walk them to it one menu at a time.
 
+## macOS branch (Steps 1–7, macOS version)
+
+Same shape as Windows, different virtual device. Do these instead of
+Steps 1–7 above, then rejoin at Step 8.
+
+### M1 — BlackHole (virtual audio, once)
+
+1. Install: `brew install blackhole-2ch`, or the installer from
+   https://existential.audio/blackhole/ (official site only). The user
+   approves any admin prompt themselves.
+2. **Log out and back in** (or reboot) so the device appears.
+3. Verify: **Audio MIDI Setup** lists **BlackHole 2ch**; set its sample
+   rate to 48000 Hz. If it is missing, the install did not take — redo M1.
+
+> **The naming trap, macOS edition — warn the user explicitly:** BlackHole
+> uses **one name for both sides**. The gate writes to **BlackHole 2ch as
+> an output device**; Muse/Chrome records from **BlackHole 2ch as an input
+> device**. Never pick BlackHole as the gate's `--input` — the gate would
+> listen to its own silent output (constant `BLOCK`, score −1.000).
+
+### M2 — Model (once)
+
+Download `voxceleb_resnet34_LM.onnx` (~26 MB) from the source in
+`mac/models/README.md` and place it in `mac/models/`. Verify ~26 MB, not
+a few KB.
+
+### M3 — Python packages (once)
+
+In the `mac/` folder: `python3 -m pip install -r requirements.txt`.
+Verify by running the device list in M4.
+
+### M4 — Find the real microphone
+
+```
+python3 voiceprint_gate_mac.py --list
+```
+
+Identify with the user: **real mic** index (their actual mic/headset,
+never BlackHole) and **BlackHole 2ch** index (output side). If BlackHole
+is absent, go back to M1. Do not continue.
+
+### M5 — Enroll the owner's voice (~50 seconds)
+
+```
+python3 enroll_owner.py --input <real mic index>
+```
+
+macOS will ask for microphone permission for the terminal app (System
+Settings → Privacy & Security → Microphone) — the user grants it
+themselves; without it the recording is silence. Speak normally at the
+usual distance. Verify `enroll.npz` was created; it stays on this Mac.
+
+### M6 — Run the gate (every session)
+
+```
+python3 voiceprint_gate_mac.py --input <real mic index> --output <BlackHole index>
+```
+
+Always pass both indices explicitly (the app refuses BlackHole as
+`--input`). **Failure tell:** constant `BLOCK`, score **−1.000** while the
+user speaks = wrong mic or missing mic permission. The window must stay
+open while talking to Muse.
+
+### M7 — Point Muse / Chrome at the virtual mic
+
+Chrome: Settings → Privacy and security → Site settings → Microphone →
+choose **BlackHole 2ch**. The user clicks this themselves.
+
+Then continue at Step 8 (verify together). Remember the macOS route is
+new: if PASS/BLOCK does not behave, do not claim success — collect the
+`--list` output, macOS version, and scores, and help the user report it
+(GitHub Issues or nanodo2026@gmail.com; never send recordings or
+`enroll.npz`).
+
+
 ## Step 8 — Verify together (do not skip)
 
 1. User speaks: gate window shows `PASS owner` with a score, and you
@@ -146,5 +227,10 @@ re-enroll closer to the mic. Others leaking → raise it (e.g. 0.45).
 
 Report exactly which step, the exact command, and the exact output/error.
 Do not guess past a failure, do not reinstall blindly, and do not claim
-success from a step you could not verify. For cooperation or support,
-the user can write to nanodo2026@gmail.com.
+success from a step you could not verify. Help the user report it with:
+OS + version, the full `--list` output, the exact command run, and the
+PASS/BLOCK scores seen — via GitHub Issues
+(https://github.com/nanodo2026/voiceprint-gate/issues) or email to
+nanodo2026@gmail.com / frankchaohui@gmail.com. **Never** attach voice
+recordings or `enroll.npz` to a report; nobody legitimate will ask for
+them, or for a password.
