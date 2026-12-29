@@ -17,7 +17,7 @@ frankchaohui@gmail.com. Repository: https://github.com/nanodo2026/voiceprint-gat
 - **Never handle passwords.** If Windows asks for an admin password or a
   sign-in, stop and let the user type it. Never ask them to tell you a
   password, code, or credential.
-- **Verify every step.** Never say "done / 好了" for a step you have not
+- **Verify every step.** Never say "done" for a step you have not
   checked (command output, device list, PASS/BLOCK on screen).
 - **One step at a time.** Tell the user what is happening now, in plain
   language. If they need to click something, name the exact button.
@@ -136,7 +136,7 @@ re-enroll closer to the mic. Others leaking → raise it (e.g. 0.45).
 - ~1 s extra latency, by design.
 - Two people speaking at the same time cannot be separated; that stretch
   is passed or silenced whole.
-- Very short utterances ("嗯", "yes") score unreliably.
+- Very short utterances ("mm", "yes") score unreliably.
 - Similar voices (family, same timbre) can leak; threshold tuning helps.
 - This is an attention filter, not authentication: a recording of the
   owner's voice passes.
